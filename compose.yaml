@@ -473,6 +473,9 @@ services:
       # reaches the container, and every request takes the gateway's own
       # routing instead.
       - PORTER_PROVIDER=${PORTER_PROVIDER:-}
+      # How much thinking the model may spend: the gateway's reasoning.effort.
+      # Leave the env var unset and the request carries no reasoning setting.
+      - PORTER_REASONING_EFFORT=${PORTER_REASONING_EFFORT:-}
       - PORTER_IMAGE_MODEL=${PORTER_IMAGE_MODEL:?error}
       - PORTER_API_KEY=${PORTER_API_KEY:?error}
     depends_on:
